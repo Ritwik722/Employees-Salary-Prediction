@@ -16,7 +16,7 @@
 ## ✨ Features
 
 - Exploratory data analysis: missing values, summary statistics, outliers and correlations
-- Comparison of regression models on MAE and R²
+- Comparison of regression models using MAE
 - Reusable training script with input validation and median imputation inside a `Pipeline`
 - Flask REST API with input validation and a health check
 - Responsive web interface
@@ -40,17 +40,17 @@
 
 Model comparison on a single 80/20 holdout split (`random_state=42`). The baseline predicts the mean salary of the training set:
 
-| Model | MAE | R² |
-|---|---:|---:|
-| K-Nearest Neighbours | **16,117** | **-0.183** |
-| Random Forest | 16,340 | -0.237 |
-| Polynomial (degree 2) | 17,090 | -0.453 |
-| Ridge | 17,445 | -0.396 |
-| Lasso | 17,445 | -0.397 |
-| Linear Regression | 17,445 | -0.397 |
-| Baseline: training mean | 17,421 | -0.394 |
-| Gradient Boosting | 17,642 | -0.649 |
-| SVR (RBF) | 19,199 | -0.693 |
+| Model | MAE |
+|---|---:|
+| K-Nearest Neighbours | **16,117** |
+| Random Forest | 16,340 |
+| Polynomial (degree 2) | 17,090 |
+| Ridge | 17,445 |
+| Lasso | 17,445 |
+| Linear Regression | 17,445 |
+| Baseline: training mean | 17,421 |
+| Gradient Boosting | 17,642 |
+| SVR (RBF) | 19,199 |
 
 KNN has the lowest holdout MAE, but the advantage does not hold up under repeated 5-fold cross-validation (20 repeats, `random_state=42`):
 
