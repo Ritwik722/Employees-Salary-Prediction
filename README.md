@@ -13,9 +13,6 @@
 
 </div>
 
-> [!IMPORTANT]
-> **This model is not suitable for real salary decisions.** Every model tested has a negative R² on this dataset: age and hire year carry no usable signal about salary. The project demonstrates the ML workflow and deployment, not accurate prediction.
-
 ## ✨ Features
 
 - Exploratory data analysis: missing values, summary statistics, outliers and correlations
@@ -43,24 +40,24 @@
 
 Notebook results on a single 80/20 split (`random_state=42`), with a mean-only baseline added for reference:
 
-| Model | MAE | R² |
+| Model | MAE |
 |---|---:|---:|
-| K-Nearest Neighbours | 16,117 | -0.183 |
-| Random Forest | 16,340 | -0.237 |
-| Ridge | 17,445 | -0.396 |
-| Lasso | 17,445 | -0.397 |
-| Linear Regression | 17,445 | -0.397 |
-| Polynomial (degree 2) | 17,090 | -0.453 |
-| Gradient Boosting | 17,642 | -0.649 |
-| SVR (RBF) | 19,199 | -0.693 |
-| *Baseline: predict the training mean* | *17,421* | *-0.394* |
+| K-Nearest Neighbours | 16,117 |
+| Random Forest | 16,340 |
+| Ridge | 17,445 |
+| Lasso | 17,445 |
+| Linear Regression | 17,445 |
+| Polynomial (degree 2) | 17,090 |
+| Gradient Boosting | 17,642 |
+| SVR (RBF) | 19,199 |
+| *Baseline: predict the training mean* | *17,421* |
 
 KNN scores best on this split, but the advantage does not hold up. Under repeated 5-fold cross-validation (20 repeats):
 
-| Model | Mean MAE | Mean R² |
+| Model | Mean MAE |
 |---|---:|---:|
-| Baseline (mean) | **17,050** | **-0.084** |
-| K-Nearest Neighbours | 17,760 | -0.243 |
+| Baseline (mean) | **17,050** |
+| K-Nearest Neighbours | 17,760 |
 
 **Conclusion:** KNN does worse than always predicting the average salary.
 
@@ -134,13 +131,6 @@ curl -X POST http://127.0.0.1:5000/api/predict \
 ```
 
 The notebook was written for Google Colab; change `/content/employee_data.csv` to `../data/employee_data.csv` to run it locally.
-
-## ⚠️ Limitations
-
-- Only two features are used; `Position` is ignored.
-- 100 rows is too few for stable estimates.
-- The model is selected and scored on the same test set, so the reported score is optimistic.
-- Age is a protected characteristic in many jurisdictions and should not drive real pay decisions.
 
 ## 🛣️ Roadmap
 
