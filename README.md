@@ -64,9 +64,6 @@ KNN scores best on this split, but the advantage does not hold up. Under repeate
 <details>
 <summary><b>View charts</b></summary>
 
-### Model comparison
-![Model comparison](images/model_comparison.png)
-
 ### Actual vs predicted (KNN)
 ![Actual vs predicted](images/actual_vs_predicted.png)
 
